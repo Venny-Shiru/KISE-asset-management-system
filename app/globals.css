@@ -258,6 +258,81 @@ td { height: 51px; border-top: 1px solid #f0f2f1; color: #626f68; font-size: 9px
 .nav-item { text-decoration: none; }
 .brand { text-decoration: none; color: inherit; }
 .sidebar { overflow-y: auto; }
+
+.overview-hero {
+  isolation: isolate;
+  position: relative;
+  min-height: 184px;
+  overflow: hidden;
+  padding: 24px 25px;
+  margin-bottom: 17px;
+  border: 1px solid #d9e6dc;
+  border-radius: 15px;
+  background: #183a30;
+  box-shadow: 0 12px 30px #14372c18;
+  animation: hero-enter 700ms cubic-bezier(.2,.75,.25,1) both;
+}
+.overview-hero .hero-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 34%;
+  background: url('/images/kise-inclusive-learning.png') center 45% / cover no-repeat;
+  transform: scale(1.025);
+  animation: hero-drift 22s ease-in-out infinite alternate;
+}
+.overview-hero::before {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  inset: 0;
+  background: linear-gradient(90deg, #183a30 0%, #183a30 34%, rgba(24,58,48,.94) 48%, rgba(24,58,48,.52) 72%, rgba(24,58,48,.12) 100%);
+}
+.overview-hero .eyebrow { color: #c0d5c7; }
+.overview-hero h1 { color: #fff; font-size: 29px; letter-spacing: -.8px; }
+.overview-hero p { color: #d6e4db; font-size: 12px; }
+.overview-hero .live-dot { background: #a7d6b5; box-shadow: 0 0 0 4px #a7d6b529; }
+.overview-hero .primary-button { margin-top: 14px; color: #183a30; background: #f5f6e9; box-shadow: 0 4px 14px #071c1633; transition: transform 180ms ease, box-shadow 180ms ease; }
+.overview-hero .primary-button:hover { transform: translateY(-2px); box-shadow: 0 8px 19px #071c1640; background: #fff; }
+.module-hero {
+  min-height: 122px;
+  padding: 19px 21px;
+  margin-bottom: 17px;
+  border: 1px solid #e4ebe5;
+  border-radius: 13px;
+  background: linear-gradient(90deg, rgba(248,250,247,.99) 0%, rgba(248,250,247,.97) 44%, rgba(248,250,247,.4) 100%), url('/images/kise-assistive-devices.png') right 48% / cover no-repeat;
+  animation: hero-enter 500ms ease-out both;
+}
+.module-hero h1 { font-size: 24px; }
+.module-hero .primary-button { box-shadow: 0 6px 15px #176b561c; transition: transform 180ms ease, box-shadow 180ms ease; }
+.module-hero .primary-button:hover { transform: translateY(-2px); box-shadow: 0 9px 20px #176b562c; }
+.stat-card, .panel { animation: card-enter 560ms cubic-bezier(.2,.7,.3,1) both; }
+.stats-grid .stat-card:nth-child(2) { animation-delay: 70ms; }
+.stats-grid .stat-card:nth-child(3) { animation-delay: 140ms; }
+.stats-grid .stat-card:nth-child(4) { animation-delay: 210ms; }
+.stat-card { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+.stat-card:hover { transform: translateY(-3px); border-color: #d7e5dc; box-shadow: 0 9px 22px #1e3a2c0d; }
+.nav-item { transition: color 160ms ease, background 160ms ease, transform 160ms ease; }
+.nav-item:hover { transform: translateX(2px); }
+.attention-item { transition: background 150ms ease, padding 150ms ease; }
+.attention-item:hover { background: #fafcfb; padding-inline: 5px; }
+tbody tr { transition: background 130ms ease; }
+tbody tr:hover { background: #f8fbf8; }
+.modal-backdrop { animation: fade-in 150ms ease-out both; }
+.asset-modal { animation: card-enter 220ms cubic-bezier(.2,.7,.3,1) both; }
+@keyframes hero-enter { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes card-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-drift { from { transform: scale(1.025) translateX(0); } to { transform: scale(1.07) translateX(-.7%); } }
+@media (max-width: 560px) {
+  .overview-hero { min-height: 183px; padding: 19px 16px; border-radius: 12px; }
+  .overview-hero .hero-art { inset-inline-start: 14%; background-position: 62% center; }
+  .overview-hero::before { background: linear-gradient(90deg, #183a30 0%, rgba(24,58,48,.96) 34%, rgba(24,58,48,.75) 68%, rgba(24,58,48,.42) 100%); }
+  .overview-hero h1 { font-size: 23px; }
+  .module-hero { min-height: 114px; padding: 15px 13px; background-position: 67% center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
 .module-table { margin-top: 15px; }
 .module-table .assets-heading { align-items: center; }
 .desktop-action { white-space: nowrap; }
