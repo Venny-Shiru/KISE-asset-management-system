@@ -240,7 +240,7 @@ td { height: 51px; border-top: 1px solid #f0f2f1; color: #626f68; font-size: 9px
 .page-footer button { color: #77867d; padding: 0; }
 .footer-dot { color: #c2c9c4; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 10; background: #15231d68; display: grid; place-items: center; padding: 20px; }
-.asset-modal { width: min(100%, 440px); background: white; border-radius: 13px; padding: 23px; box-shadow: 0 20px 70px #17251f35; }
+.asset-modal { width: min(100%, 440px); max-height: calc(100dvh - 32px); overflow-y: auto; background: white; border-radius: 13px; padding: 23px; box-shadow: 0 20px 70px #17251f35; }
 .modal-heading { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 19px; }
 .modal-kicker { color: #759087; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
 .modal-heading h2 { margin: 7px 0 5px; font-size: 19px; letter-spacing: -.4px; }
