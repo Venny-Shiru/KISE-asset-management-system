@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'KISE Asset Management System',
-  description: 'Manage assistive device inventory, school distributions, repair history, preventive maintenance, geotagging and SIM-enabled tracking for KISE.',
+  description: 'Manage assistive device distributions, repairs and maintenance alongside KISE internal ICT inventory, staff assignments, warranties and service schedules.',
   generator: 'v0.app',
   icons: {
     icon: [
