@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'KISE Asset Management System',
-  description: 'Manage assistive device distributions, repairs and maintenance alongside KISE internal ICT inventory, staff assignments, warranties and service schedules.',
+  title: 'KISE Staff Portal | Asset Management',
+  description: 'Secure staff sign-in and role-based access to KISE assistive device and ICT asset management.',
   generator: 'v0.app',
   icons: {
     icon: [

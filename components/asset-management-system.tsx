@@ -3,11 +3,12 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useMemo, useState, type FormEvent } from 'react'
+import type { AuthenticatedUser } from '@/lib/php-auth'
 import {
   Activity, ArrowRight, Bell, CalendarDays, Check,
   ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, Command, Download,
   Filter, LayoutDashboard, MapPin, MoreHorizontal, Package, Plus, Search, Settings2,
-  ShieldCheck, Truck, Wrench, X, School, ClipboardList, RadioTower, FileBarChart, Monitor,
+  ShieldCheck, Truck, Wrench, X, School, ClipboardList, RadioTower, FileBarChart, Monitor, LogOut,
 } from 'lucide-react'
 
 type Row = Record<string, string>
@@ -236,9 +237,13 @@ function PageView({ section, rows, setRows, search, onAction, role }: { section:
   </>
 }
 
-export default function AssetManagementSystem({ section, role }: { section: Section; role: Role }) {
+export default function AssetManagementSystem({ section, user }: { section: Section; user: AuthenticatedUser }) {
   const router = useRouter()
-  const profile = roleProfiles[role]
+  const role = user.role
+  const baseProfile = roleProfiles[role]
+  const firstName = user.name.trim().split(/\s+/)[0] || 'there'
+  const initials = user.name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase()
+  const profile = { ...baseProfile, name: user.name, initials, greeting: `Good morning, ${firstName}` }
   const [query, setQuery] = useState('')
   const [assets, setAssets] = useState(initialAssets)
   const [ictAssets, setICTAssets] = useState(initialICTAssets)
@@ -287,15 +292,23 @@ export default function AssetManagementSystem({ section, role }: { section: Sect
   }
 
   const navToSection = (href: string) => href === '/' ? 'overview' : href.slice(1) as Section
-  const roleHref = (href: string, targetRole: Role = role) => targetRole === 'admin' ? href : `${href}${href.includes('?') ? '&' : '?'}role=${targetRole}`
+  const roleHref = (href: string) => href
   const heading = section === 'overview'
-    ? { title: roleProfiles[role].greeting, description: roleProfiles[role].description, action: role === 'ict' ? 'Add ICT device' : role === 'store' ? 'Register a device' : 'Register an asset' }
+    ? { title: profile.greeting, description: profile.description, action: role === 'ict' ? 'Add ICT device' : role === 'store' ? 'Register a device' : 'Register an asset' }
     : pageDetails[section]
   const onPageAction = () => section === 'overview' ? router.push(roleHref(role === 'ict' ? '/ict-assets' : '/assets')) : handleAction()
+  const signOut = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+    } finally {
+      router.replace('/login')
+      router.refresh()
+    }
+  }
 
   return <div className="app-shell">
     <aside className="sidebar"><Link className="brand" href={roleHref('/')} aria-label="KISE Asset Management home"><div className="brand-mark">K</div><div><strong>KISE</strong><span>ASSET MANAGEMENT</span></div></Link><div className="workspace-label">WORKSPACE</div><button className="workspace-switch"><span className="workspace-dot" /> {role === 'store' ? 'Assistive Devices Unit' : role === 'ict' ? 'Institutional ICT' : 'Kenya Institute of Special Education'} <ChevronDown size={14} /></button><nav aria-label="Main navigation"><div className="nav-label">{role === 'admin' ? 'MANAGE' : role === 'store' ? 'ASSISTIVE DEVICES' : 'INSTITUTIONAL ICT'}</div>{roleNavigation[role].map(({ label, href, icon: Icon, count }) => <Link key={href} href={roleHref(href)} aria-current={navToSection(href) === section ? 'page' : undefined} className={`nav-item ${navToSection(href) === section ? 'active' : ''}`}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{count && <small>{count}</small>}</Link>)}{role === 'admin' && <><div className="nav-label nav-label-spaced">ORGANIZATION</div><Link href={roleHref('/settings')} aria-current={section === 'settings' ? 'page' : undefined} className={`nav-item ${section === 'settings' ? 'active' : ''}`}><Settings2 size={17} strokeWidth={1.8} /><span>Settings</span></Link></>}</nav><div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><CircleHelp size={16} /></div><div><strong>Need a hand?</strong><span>Visit the help centre</span></div><ArrowRight size={14} /></div><button className="profile"><div className="avatar">{profile.initials}</div><div className="profile-copy"><strong>{profile.name}</strong><span>{profile.title}</span></div><MoreHorizontal size={18} /></button></div></aside>
-    <main className="main-area"><header className="topbar"><div className="breadcrumbs"><span>Workspace</span><ChevronRight size={13} /><strong>{sectionTitle}</strong></div><div className="top-actions"><label className="role-switcher"><ShieldCheck size={16} /><span><small>Dashboard view</small><select aria-label="Preview dashboard role" value={role} onChange={(event) => router.push(roleHref('/', event.target.value as Role))}><option value="admin">Admin · all assets</option><option value="store">Store / Factory</option><option value="ict">ICT · KISE devices</option></select></span><ChevronDown size={13} /></label><label className="search-box"><Search size={16} /><input aria-label="Search this page" placeholder="Search records..." value={query} onChange={(event) => setQuery(event.target.value)} /><kbd><Command size={11} /> K</kbd></label><button className="icon-button notification" aria-label="Notifications"><Bell size={18} /><i /></button><div className="top-avatar">{profile.initials}</div></div></header>
+    <main className="main-area"><header className="topbar"><div className="breadcrumbs"><span>Workspace</span><ChevronRight size={13} /><strong>{sectionTitle}</strong></div><div className="top-actions"><span className="role-pill">{role === 'admin' ? 'ADMIN' : role === 'store' ? 'STORE / FACTORY' : 'ICT'}</span><label className="search-box"><Search size={16} /><input aria-label="Search this page" placeholder="Search records..." value={query} onChange={(event) => setQuery(event.target.value)} /><kbd><Command size={11} /> K</kbd></label><button className="icon-button notification" aria-label="Notifications"><Bell size={18} /><i /></button><button className="signout-button" type="button" onClick={signOut}><LogOut size={15} /><span>Sign out</span></button><div className="top-avatar" aria-label={`Signed in as ${profile.name}`}>{profile.initials}</div></div></header>
       <div className="page-content"><div className={`welcome-row ${section === 'overview' ? 'overview-hero' : 'module-hero'}`}><div><div className="eyebrow"><span className="live-dot" />{section === 'overview' ? greetingDate : 'KENYA INSTITUTE OF SPECIAL EDUCATION'}</div><h1>{heading.title}</h1><p>{heading.description}</p></div><button className="primary-button" onClick={onPageAction}><Plus size={17} /> {heading.action}</button>{section === 'overview' && <div className="hero-art" role="img" aria-label="Teacher and learner using a braille note-taker in an inclusive classroom" />}</div>
         {section === 'overview' ? <Overview role={role} assets={visibleRows} search={query} goTo={(destination) => router.push(roleHref(destination === 'overview' ? '/' : `/${destination}`))} /> : section === 'reports' || section === 'settings' ? <PageView section={section} rows={role === 'ict' ? ictAssets : role === 'admin' ? [...assets, ...ictAssets] : assets} setRows={role === 'ict' ? setICTAssets : setAssets} search={query} onAction={onPageAction} role={role} /> : <PageView section={section} rows={pageRows[section][0]} setRows={pageRows[section][1]} search={query} onAction={onPageAction} role={role} />}
         <footer className="page-footer"><span>Kenya Institute of Special Education <span className="footer-dot">·</span> Internal use only</span><span>Demonstration records <span className="footer-dot">·</span> <button onClick={() => setNotice('KISE Asset Management · version 1.0')}>About this system</button></span></footer>
