@@ -1,7 +1,9 @@
+import { redirect } from 'next/navigation'
 import AssetManagementSystem from '@/components/asset-management-system'
+import { getAuthenticatedUser } from '@/lib/php-auth'
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ role?: string }> }) {
-  const { role } = await searchParams
-  const selectedRole = role === 'store' || role === 'ict' ? role : 'admin'
-  return <AssetManagementSystem section="overview" role={selectedRole} />
+export default async function HomePage() {
+  const user = await getAuthenticatedUser()
+  if (!user) redirect('/login')
+  return <AssetManagementSystem section="overview" user={user} />
 }
