@@ -49,7 +49,7 @@ export default function LoginPage() {
         />
         <div className="login-photo-shade" />
         <div className="login-visual-top">
-          <span className="login-brand-mark" aria-hidden="true">K</span>
+          <img className="login-brand-logo" src="/images/kise-logo.png" alt="" />
           <div><strong>KISE</strong><span>KENYA INSTITUTE OF SPECIAL EDUCATION</span></div>
         </div>
         <div className="login-photo-caption">
@@ -62,7 +62,7 @@ export default function LoginPage() {
       <section className="login-panel">
         <div className="login-card">
           <div className="login-lock" aria-hidden="true"><LockKeyhole size={19} strokeWidth={1.8} /></div>
-          <p className="login-kicker">STAFF PORTAL</p>
+          <p className="login-kicker">ASSET MANAGEMENT SYSTEM</p>
           <h1>Welcome back</h1>
           <p className="login-description">Sign in with your KISE account to access your workspace.</p>
 

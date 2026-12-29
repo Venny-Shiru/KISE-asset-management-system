@@ -42,7 +42,7 @@ export function isAuthenticatedUser(value: unknown): value is AuthenticatedUser 
 
 export function canAccessSection(role: AuthenticatedRole, section: string) {
   const allowedSections: Record<AuthenticatedRole, string[]> = {
-    admin: ['assets', 'schools', 'distributions', 'repairs', 'maintenance', 'locations', 'reports', 'settings', 'ict-assets', 'ict-maintenance'],
+    admin: ['assets', 'schools', 'distributions', 'repairs', 'maintenance', 'locations', 'reports', 'settings', 'ict-assets', 'ict-maintenance', 'support-inbox'],
     store: ['assets', 'schools', 'distributions', 'repairs', 'maintenance', 'locations'],
     ict: ['reports', 'ict-assets', 'ict-maintenance'],
   }
