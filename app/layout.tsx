@@ -5,7 +5,6 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'KISE Asset Management System',
   description: 'Secure staff sign-in and role-based access to KISE assistive device and ICT asset management.',
-  generator: 'v0.app',
   icons: {
     icon: [
       {
@@ -17,20 +16,19 @@ export const metadata: Metadata = {
         media: '(prefers-color-scheme: dark)',
       },
       {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
+        url: '/kise-app-icon-512.png',
+        sizes: '512x512',
+        type: 'image/png',
       },
     ],
-    apple: '/apple-icon.png',
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
+  manifest: '/manifest.webmanifest',
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'light',
+  themeColor: '#176b56',
 }
 
 export default function RootLayout({
