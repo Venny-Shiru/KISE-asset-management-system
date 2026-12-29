@@ -1,4 +1,3 @@
 .git
 .env*
-database/*
-!database/schema.sql
+database
