@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kise-php-api
+    runtime: docker
+    rootDir: backend-php
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: KISE_DB_HOST
+        sync: false
+      - key: KISE_DB_PORT
+        sync: false
+      - key: KISE_DB_NAME
+        sync: false
+      - key: KISE_DB_USER
+        sync: false
+      - key: KISE_DB_PASSWORD
+        sync: false
+      - key: KISE_DB_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: KISE_AUTH_SERVICE_SECRET
+        generateValue: true
